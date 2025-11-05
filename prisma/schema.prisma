@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Energy {
+  low
+  medium
+  high
+  very_high
+}
+
+enum Environment {
+  small
+  moderate
+  wide
+}
+
+enum Size {
+  small
+  medium
+  large
+}
+
+model Organization {
+  id             String   @id @default(uuid())
+  name           String   @unique
+  owner          String
+  description    String
+  phone          String
+  created_at     DateTime @default(now())
+  email          String   @unique
+  password_hash  String
+  state          String
+  city           String
+  street         String
+  zip_code       String
+  address_number Int
+  pets           Pet[]
+}
+
+model Pet {
+  id          String      @id @default(uuid())
+  name        String
+  description String
+  energy      Energy
+  enviroment  Environment
+  size        Size
+  created_at  DateTime    @default(now())
+
+  organization_id String
+  organization    Organization @relation(fields: [organization_id], references: [id])
+}
